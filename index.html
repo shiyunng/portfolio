@@ -4,370 +4,211 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ng Shi Yun | Portfolio</title>
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- CSS Stylesheet -->
+    
+    <!-- Bootstrap v5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom Stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="app-container">
+    <!-- Background Overlay for darkening the wallpaper -->
+    <div id="bg-overlay"></div>
+
+    <!-- Main Wrapper centered on screen -->
+    <div id="wrapper" class="d-flex flex-column justify-content-center align-items-center min-vh-100">
         
-        <!-- Sidebar Navigation -->
-        <aside class="sidebar">
-            <div class="profile">
-                <h1 class="name">Ng Shi Yun</h1>
-                <h2 class="title">Strategic Finance & Analytics Lead<br>Finance Transformation Specialist</h2>
-                <p class="tagline">Bridging the gap between operational finance and modern technical solutions.</p>
+        <!-- Header Section -->
+        <header id="header" class="text-center">
+            <div class="logo">
+                <i class="far fa-gem"></i>
+            </div>
+            <div class="content">
+                <div class="inner">
+                    <h1>Ng Shi Yun</h1>
+                    <p class="subtitle">Strategic Finance & Analytics Lead | Finance Transformation Specialist</p>
+                    <p class="tagline">Bridging the gap between operational finance and modern technical solutions.</p>
+                </div>
             </div>
             
-            <nav class="nav-widgets">
-                <button class="nav-btn active" onclick="openWidget(event, 'about')">
-                    <i class="fas fa-user"></i> About Me
-                </button>
-                <button class="nav-btn" onclick="openWidget(event, 'projects')">
-                    <i class="fas fa-briefcase"></i> Projects Portfolio
-                </button>
-                <button class="nav-btn" onclick="openWidget(event, 'connect')">
-                    <i class="fas fa-envelope"></i> Let's Connect
-                </button>
+            <!-- Navigation Menu -->
+            <nav>
+                <ul>
+                    <li><a href="#" data-bs-toggle="modal" data-bs-target="#aboutModal">About Me</a></li>
+                    <li><a href="#" data-bs-toggle="modal" data-bs-target="#projectsModal">Projects Portfolio</a></li>
+                    <li><a href="#" data-bs-toggle="modal" data-bs-target="#connectModal">Let's Connect</a></li>
+                </ul>
             </nav>
-        </aside>
+        </header>
 
-        <!-- Main Content Area -->
-        <main class="content">
-            
-            <!-- WIDGET 1: ABOUT ME -->
-            <section id="about" class="widget active" style="display: block;">
-                <h2 class="section-title">About Me</h2>
-                <p class="intro-text">
-                    I am a Strategic Finance Professional with over 11 years of experience in regional FP&A, Operational Finance, and Project Accounting. My career has been defined by a passion for process excellence from being a pioneer in implementing e-invoice automation in 2017 to serving as a Finance SME for major SAP and Oracle ERP migrations.
-                </p>
-                <p class="intro-text">
-                    Recently, I have enhanced my financial expertise with a Data Analytics certification from General Assembly. I specialize in deploying Python, SQL, and BI tools to dismantle manual reporting bottlenecks and replace them with automated, high-impact workflows. <strong>I don’t just report on the past, I build the technical infrastructure to forecast the future.</strong>
-                </p>
-
-                <h3 class="subsection-title">What I Bring to the Table</h3>
-                <div class="bring-grid">
-                    <div class="bring-card">
-                        <h4><i class="fas fa-chart-line"></i> The Financial Expert</h4>
-                        <p>11+ years managing complex regional consolidations, OPEX analysis, and budgeting for multi-national legal entities.</p>
-                    </div>
-                    <div class="bring-card">
-                        <h4><i class="fas fa-database"></i> The Data Technologist</h4>
-                        <p>Proficient in using Python for geocoding and machine learning, SQL/BigQuery for centralizing disparate data, and Power BI/Tableau for real-time storytelling.</p>
-                    </div>
-                    <div class="bring-card">
-                        <h4><i class="fas fa-rocket"></i> The Transformation Catalyst</h4>
-                        <p>A proven track record of leading system implementations and automating legacy workflows to optimize operational efficiency.</p>
-                    </div>
-                </div>
-
-                <h3 class="subsection-title">Skills</h3>
-                <div class="skills-wrapper">
-                    <div class="skills-category">
-                        <h4>Technical & Data Stack</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Data Analytics</span>
-                            <span class="skill-tag">SQL</span>
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">Power Query</span>
-                            <span class="skill-tag">BigQuery</span>
-                            <span class="skill-tag">API Integration</span>
-                            <span class="skill-tag">Machine Learning</span>
-                            <span class="skill-tag">Predictive Modeling</span>
-                            <span class="skill-tag">Cloud Platforms (Colab)</span>
-                        </div>
-                    </div>
-                    <div class="skills-category">
-                        <h4>Visualization & Systems</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Data Visualization</span>
-                            <span class="skill-tag">Power BI</span>
-                            <span class="skill-tag">Tableau</span>
-                            <span class="skill-tag">Dashboarding</span>
-                            <span class="skill-tag">SAP</span>
-                            <span class="skill-tag">Oracle</span>
-                            <span class="skill-tag">MFGPRO</span>
-                            <span class="skill-tag">ERP Implementation</span>
-                            <span class="skill-tag">e-Invoice Automation</span>
-                        </div>
-                    </div>
-                    <div class="skills-category">
-                        <h4>Financial Strategy & Operations</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">FP&A</span>
-                            <span class="skill-tag">Financial Modeling</span>
-                            <span class="skill-tag">Forecasting & Budgeting</span>
-                            <span class="skill-tag">Project Costing</span>
-                            <span class="skill-tag">OPEX Analysis</span>
-                            <span class="skill-tag">Margin & Variance Analysis</span>
-                            <span class="skill-tag">Consolidation</span>
-                            <span class="skill-tag">KPI Reporting</span>
-                            <span class="skill-tag">Process Improvement</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            
-            <!-- WIDGET 2: PROJECTS PORTFOLIO -->
-            <section id="projects" class="widget">
-                <h2 class="section-title">Projects Portfolio</h2>
-                
-                <!-- Project 1 -->
-                <article class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">Capstone Project: HDB Market Valuation & Asset Transformation</h3>
-                        <div class="project-subtitle">Predictive Modeling & Geospatial Analysis of Singapore’s Housing Market</div>
-                    </div>
-                    <div class="project-overview">
-                        <strong>Project Overview:</strong> In a market often driven by "gut feel" and experience-based pricing, this project sought to bring financial rigor and data science to the Singapore HDB resale market. By synthesizing 10 years of historical data with real-time geospatial information, I developed a machine learning solution to quantify the "unseen" drivers of property value.
-                    </div>
-                    
-                    <div class="key-features">
-                        <h4><i class="fas fa-tools"></i> Key Features & Technical Execution</h4>
-                        <div class="feature-item">
-                            <strong>1. Advanced Data Engineering & Geocoding</strong>
-                            <p>Built a custom Python pipeline integrated with the OneMap API to transform raw address data into precise coordinates. This allowed for the calculation of walking distances to 180+ MRT stations and 190+ Primary Schools, turning simple location data into actionable spatial features.</p>
-                        </div>
-                        <div class="feature-item">
-                            <strong>2. Inflation-Adjusted Modeling (Financial Normalization)</strong>
-                            <p>Applying a finance-first mindset, I integrated the Consumer Price Index (CPI) to normalize historical prices. This ensured the analysis reflected "real" value growth, removing inflationary noise to provide a more accurate foundation for long-term forecasting.</p>
-                        </div>
-                        <div class="feature-item">
-                            <strong>3. Strategic Segmentation: The "Proximity Premium"</strong>
-                            <p>I moved beyond simple proximity by categorizing amenities into tiers. I analyzed the specific price impacts of:</p>
-                            <ul>
-                                <li>Top-Tier Primary Schools vs. General Schools.</li>
-                                <li>MRT Interchanges vs. Standard MRT Stations.</li>
-                                <li>The non-linear decay of value as distance from these hubs increases.</li>
-                            </ul>
-                        </div>
-                        <div class="feature-item">
-                            <strong>4. Predictive Machine Learning (Random Forest)</strong>
-                            <p>Developed and optimized a Random Forest Regression model to capture complex, non-linear relationships. This model allows users to estimate fair market values based on data-driven insights rather than traditional heuristics, effectively quantifying the "premium" paid for convenience and school branding.</p>
-                        </div>
-                    </div>
-
-                    <div class="finance-bridge">
-                        <h4><i class="fas fa-link"></i> The "Finance-to-Data" Bridge</h4>
-                        <p>This project demonstrates my ability to handle Large-Scale Data Consolidation and Predictive Modeling—skills that are directly transferable to Corporate Finance tasks such as:</p>
-                        <ul>
-                            <li><strong>Revenue Forecasting</strong> based on external economic indicators.</li>
-                            <li><strong>OPEX Variance Analysis</strong> using machine learning to identify outliers.</li>
-                            <li><strong>Strategic Asset Valuation</strong> for regional project costing.</li>
-                        </ul>
-                    </div>
-
-                    <div class="project-links">
-                        <a href="https://github.com/shiyunng/hdbresaleprice" class="btn-link" target="_blank"><i class="fab fa-github"></i> View GitHub Repository</a>
-                    </div>
-                </article>
-
-                <!-- Project 2 -->
-                <article class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">Predictive Analytics & Market Valuation</h3>
-                        <div class="project-subtitle">Agile Sprint: Rapid Deployment of a Data-Driven Valuation Suite</div>
-                    </div>
-                    <div class="project-overview">
-                        <strong>Project Overview:</strong> In this high-velocity Agile Sprint, I served as a Data Analyst tasked with bridging the gap between complex data science and end-user accessibility. The goal was to move away from static, manual property appraisals and deliver a dynamic, predictive tool that allows real estate stakeholders to visualize market trends and estimate valuations in real-time.
-                    </div>
-                    
-                    <div class="key-features">
-                        <h4><i class="fas fa-tools"></i> Key Features & Technical Execution</h4>
-                        <div class="feature-item">
-                            <strong>1. Agile Project Delivery</strong>
-                            <ul>
-                                <li>Operating within an Agile framework, I managed a Product Backlog to ensure the most high-value features—such as real-time price maps and valuation accuracy—were prioritized.</li>
-                                <li>Participated in daily stand-ups and sprint planning to align technical development with stakeholder needs.</li>
-                                <li>Iteratively refined the "Valuation Tool" based on feedback, ensuring the final product was both technically robust and user-friendly.</li>
-                            </ul>
-                        </div>
-                        <div class="feature-item">
-                            <strong>2. Interactive BI Dashboarding (Power BI)</strong>
-                            <ul>
-                                <li>To empower non-technical users, I engineered a Power BI suite featuring interactive geospatial maps.</li>
-                                <li><strong>Real-Time Visualization:</strong> Users can filter by district, flat type, and town to visualize price dispersion across Singapore.</li>
-                                <li><strong>Market Activity Tracking:</strong> Developed drill-down capabilities to monitor volume trends, allowing stakeholders to identify "hot" zones instantly.</li>
-                            </ul>
-                        </div>
-                        <div class="feature-item">
-                            <strong>3. Predictive Financial Modeling</strong>
-                            <ul>
-                                <li>I applied financial rigor to the model selection process to ensure the tool's reliability. I evaluated and benchmarked multiple statistical models, including:</li>
-                                <li><strong>Linear Regression & Regularization (Lasso/Ridge):</strong> Used to identify the strongest predictors of mass-market flat values.</li>
-                                <li><strong>Variance Reduction:</strong> By fine-tuning these models, I successfully reduced valuation variance, providing a more stable and predictable pricing tool for stakeholders.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="finance-bridge">
-                        <h4><i class="fas fa-link"></i> The "Finance-to-Data" Bridge</h4>
-                        <p>This project demonstrates my proficiency in Finance Transformation and Product Ownership:</p>
-                        <ul>
-                            <li><strong>Stakeholder Management:</strong> Translating complex regression results into a visual format that a Business Head or Client can understand.</li>
-                            <li><strong>Agile Mindset:</strong> Moving from the rigid cycles of traditional finance to the iterative, fast-paced delivery of modern data teams.</li>
-                            <li><strong>Decision Support:</strong> Providing tools that reduce human bias in pricing, similar to automating credit risk or investment appraisals in a corporate finance setting.</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <!-- Project 3 -->
-                <article class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">U.S. Presidential Election Data Storytelling</h3>
-                        <div class="project-subtitle">Strategic Narrative & Trend Analysis of 7 Election Cycles</div>
-                    </div>
-                    <div class="project-overview">
-                        <strong>Project Overview:</strong> How do you find a signal in the noise of millions of data points? This project involved a deep dive into nearly three decades of U.S. Presidential Election data. By applying Financial Variance Analysis techniques to political data, I transformed raw voting records into a strategic Tableau narrative that identifies the shifting "market share" of political parties across 7 election cycles.
-                    </div>
-                    
-                    <div class="key-features">
-                        <h4><i class="fas fa-tools"></i> Key Features & Technical Execution</h4>
-                        <div class="feature-item">
-                            <strong>1. Advanced Visualization & Data Storytelling</strong>
-                            <p>I developed a comprehensive Tableau Story that guides the user through the evolution of the American electorate.</p>
-                            <ul>
-                                <li><strong>Massive Data Consolidation:</strong> Cleaned and joined millions of rows of historical data to ensure consistency across different reporting standards over 28 years.</li>
-                                <li><strong>Interactive Narrative:</strong> Instead of static charts, I built a guided experience that allows users to toggle between "Popular Vote" and "Electoral College" impacts, providing a multi-layered view of the data.</li>
-                            </ul>
-                        </div>
-                        <div class="feature-item">
-                            <strong>2. Trend & Variance Analysis (The Finance Lens)</strong>
-                            <p>Applying my 11+ years of Finance experience, I treated "Votes" like "Revenue" to identify growth and decline patterns:</p>
-                            <ul>
-                                <li><strong>"Swing" vs. "Loyalty" Indicators:</strong> Developed calculated fields to categorize regions based on volatility.</li>
-                                <li><strong>High-Variance Region Pinpointing:</strong> I identified "Pivot" states where the margin of victory was within a specific threshold, simulating a business-style Gap Analysis to show where resources (or "campaign spend") would yield the highest ROI.</li>
-                                <li><strong>Longitudinal Trends:</strong> Visualized the "erosion" or "growth" of party strongholds over time using Year-over-Year (YoY) percentage change logic.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="finance-bridge">
-                        <h4><i class="fas fa-link"></i> The "Finance-to-Data" Bridge</h4>
-                        <p>This project highlights my ability to perform Strategic Resource Allocation analysis:</p>
-                        <ul>
-                            <li><strong>Market Segmentation:</strong> Just as I analyze business performance by region or legal entity, I segmented voting data to find "underperforming" and "overperforming" sectors.</li>
-                            <li><strong>Data-Driven Strategy:</strong> This demonstrates my capability to build dashboards that don't just show "what happened," but "where to act next"—a critical skill for any Finance Transformation or Lead Analyst role.</li>
-                        </ul>
-                    </div>
-
-                    <div class="project-links">
-                        <a href="https://public.tableau.com/views/USPresidentialElection_17731275086810/21stcenturyUSElections?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" class="btn-link" target="_blank"><i class="fas fa-chart-pie"></i> View Interactive Tableau Dashboard</a>
-                    </div>
-                </article>
-
-                <!-- Project 4 -->
-                <article class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">UK Gender Pay Gap Analysis & Transformation</h3>
-                        <div class="project-subtitle">Regulatory Data Integrity & Strategic Equity Insights</div>
-                    </div>
-                    <div class="project-overview">
-                        <strong>Project Overview:</strong> In this project, I performed a deep-dive analysis into the UK’s Gender Pay Gap reporting data. The challenge was not just analyzing the numbers, but ensuring dataset integrity across 10,000+ companies. By applying a rigorous data-cleaning methodology, I transformed a noisy public dataset into a structured resource for identifying national pay equity trends.
-                    </div>
-                    
-                    <div class="key-features">
-                        <h4><i class="fas fa-tools"></i> Key Features & Technical Execution</h4>
-                        <div class="feature-item">
-                            <strong>1. Strategic Data Cleaning (SQL & Data Governance)</strong>
-                            <p>Raw regulatory data is often riddled with inconsistencies. I used SQL to perform high-level data auditing and cleansing:</p>
-                            <ul>
-                                <li><strong>Anomaly Detection:</strong> Identified reporting outliers across 10,000+ corporate entries.</li>
-                                <li><strong>Handling Missingness:</strong> Systematically managed 3,700 missing records and filtered out late submissions to prevent data skew.</li>
-                                <li><strong>Integrity Logic:</strong> Applied filtering constraints to ensure that only compliant, verifiable records were used for the final analysis.</li>
-                            </ul>
-                        </div>
-                        <div class="feature-item">
-                            <strong>2. Advanced Insights (PostgreSQL)</strong>
-                            <p>Using PostgreSQL, I moved beyond surface-level averages to find meaningful correlations:</p>
-                            <ul>
-                                <li><strong>National Benchmarking:</strong> Calculated the national median pay gap to establish a baseline for comparison.</li>
-                                <li><strong>Correlation Analysis:</strong> Investigated the relationship between employer size and pay equity, uncovering how organizational scale impacts the wage gap.</li>
-                                <li><strong>Aggregated Metrics:</strong> Developed complex queries to segment data by industry and company size, providing a granular view of equity performance.</li>
-                            </ul>
-                        </div>
-                        <div class="feature-item">
-                            <strong>3. Stakeholder Communication & Narrative</strong>
-                            <p>Data is only valuable if it drives change. I acted as the "translator" between the database and the decision-maker:</p>
-                            <ul>
-                                <li><strong>Executive Presentation:</strong> Translated complex SQL outputs into a polished narrative using Advanced Excel and PowerPoint.</li>
-                                <li><strong>Non-Technical Clarity:</strong> Focused on "The So-What," explaining the impact of pay gaps on brand reputation and social compliance to non-technical stakeholders.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="finance-bridge">
-                        <h4><i class="fas fa-link"></i> The "Finance-to-Data" Bridge</h4>
-                        <p>This project highlights my expertise in Audit Support and Data Quality:</p>
-                        <ul>
-                            <li><strong>Regulatory Compliance:</strong> Much like an Internal Audit, this project required verifying that reporting entities followed strict government guidelines.</li>
-                            <li><strong>Large-Scale Reconciliation:</strong> My ability to manage 10,000+ rows of data is directly applicable to Regional FP&A roles where data from multiple legal entities must be consolidated and validated before reporting.</li>
-                        </ul>
-                    </div>
-                </article>
-            </section>
-            
-            <!-- WIDGET 3: LET'S CONNECT -->
-            <section id="connect" class="widget">
-                <div class="connect-container">
-                    <h2 class="section-title">Let's Connect</h2>
-                    <p>I’m looking to leverage my blend of finance and data science to drive digital transformation. Reach out to me through any of the platforms below.</p>
-                    
-                    <div class="social-links">
-                        <a href="mailto:ngshiyun90@gmail.com" class="social-link" target="_blank">
-                            <i class="fas fa-envelope"></i>
-                            <span>ngshiyun90@gmail.com</span>
-                        </a>
-                        <a href="https://www.linkedin.com/in/shiyunng/" class="social-link" target="_blank">
-                            <i class="fab fa-linkedin"></i>
-                            <span>LinkedIn Profile</span>
-                        </a>
-                        <a href="https://github.com/shiyunng" class="social-link" target="_blank">
-                            <i class="fab fa-github"></i>
-                            <span>GitHub Projects</span>
-                        </a>
-                        <a href="https://public.tableau.com/app/profile/shiyun.ng" class="social-link" target="_blank">
-                            <i class="fas fa-chart-pie"></i>
-                            <span>Tableau Public</span>
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-        </main>
+        <!-- Footer -->
+        <footer id="footer">
+            <p class="copyright">&copy; 2026 Ng Shi Yun.</p>
+            <div class="social-icons mt-2">
+                <a href="https://www.linkedin.com/in/shiyunng/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/shiyunng" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+        </footer>
     </div>
 
-    <!-- Script to handle widget switching -->
-    <script>
-        function openWidget(evt, widgetName) {
-            // Hide all widgets
-            const widgets = document.querySelectorAll(".widget");
-            widgets.forEach(w => {
-                w.style.display = "none";
-                w.classList.remove("active");
-            });
+    <!-- ============================================== -->
+    <!-- MODALS (POP-UPS) -->
+    <!-- ============================================== -->
 
-            // Remove active class from buttons
-            const navBtns = document.querySelectorAll(".nav-btn");
-            navBtns.forEach(btn => btn.classList.remove("active"));
+    <!-- Modal 1: About Me -->
+    <div class="modal fade" id="aboutModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content custom-modal">
+                <button type="button" class="btn-close btn-close-white custom-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="modal-body p-5">
+                    <h2 class="modal-title mb-4 border-bottom pb-3">ABOUT ME</h2>
+                    
+                    <p>I am a Strategic Finance Professional with over 11 years of experience in regional FP&A, Operational Finance, and Project Accounting. My career has been defined by a passion for process excellence from being a pioneer in implementing e-invoice automation in 2017 to serving as a Finance SME for major SAP and Oracle ERP migrations.</p>
+                    <p>Recently, I have enhanced my financial expertise with a Data Analytics certification from General Assembly. I specialize in deploying Python, SQL, and BI tools to dismantle manual reporting bottlenecks and replace them with automated, high-impact workflows. <strong>I don’t just report on the past, I build the technical infrastructure to forecast the future.</strong></p>
 
-            // Display the target widget and trigger fade-in
-            const targetWidget = document.getElementById(widgetName);
-            targetWidget.style.display = "block";
-            
-            // Timeout allows 'display:block' to render before adding opacity/transform class
-            setTimeout(() => {
-                targetWidget.classList.add("active");
-                // Scroll to top of content area on mobile/desktop cleanly
-                document.querySelector('.content').scrollTo(0,0);
-            }, 10);
+                    <h3 class="mt-5 mb-3">WHAT I BRING TO THE TABLE</h3>
+                    <ul class="list-unstyled custom-list">
+                        <li><strong><i class="fas fa-chart-line text-info"></i> The Financial Expert:</strong> 11+ years managing complex regional consolidations, OPEX analysis, and budgeting for multi-national legal entities.</li>
+                        <li><strong><i class="fas fa-database text-info"></i> The Data Technologist:</strong> Proficient in using Python for geocoding and machine learning, SQL/BigQuery for centralizing disparate data, and Power BI/Tableau for real-time storytelling.</li>
+                        <li><strong><i class="fas fa-bolt text-info"></i> The Transformation Catalyst:</strong> A proven track record of leading system implementations and automating legacy workflows to optimize operational efficiency.</li>
+                    </ul>
 
-            // Set clicked button to active
-            evt.currentTarget.classList.add("active");
-        }
-    </script>
+                    <h3 class="mt-5 mb-3">SKILLS</h3>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <h5 class="text-info">Technical & Data Stack</h5>
+                            <p class="small text-light">Data Analytics &bull; SQL &bull; Python &bull; Power Query &bull; BigQuery &bull; API Integration &bull; Machine Learning &bull; Predictive Modeling &bull; Cloud Platforms (Colab)</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h5 class="text-info">Visualization & Systems</h5>
+                            <p class="small text-light">Data Visualization &bull; Power BI &bull; Tableau &bull; Dashboarding &bull; SAP &bull; Oracle &bull; MFGPRO &bull; ERP Implementation &bull; e-Invoice Automation</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h5 class="text-info">Financial Strategy & Ops</h5>
+                            <p class="small text-light">FP&A &bull; Financial Modeling &bull; Forecasting & Budgeting &bull; Project Costing &bull; OPEX Analysis &bull; Margin & Variance Analysis &bull; Consolidation &bull; KPI Reporting &bull; Process Improvement</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Projects Portfolio -->
+    <div class="modal fade" id="projectsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content custom-modal">
+                <button type="button" class="btn-close btn-close-white custom-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="modal-body p-5">
+                    <h2 class="modal-title mb-4 border-bottom pb-3">PROJECTS PORTFOLIO</h2>
+                    
+                    <!-- Project 1 -->
+                    <div class="project-card mb-5">
+                        <h3 class="text-info">Capstone Project: HDB Market Valuation & Asset Transformation</h3>
+                        <p class="lead text-white-50">Predictive Modeling & Geospatial Analysis of Singapore’s Housing Market</p>
+                        <p><strong>Project Overview:</strong> In a market often driven by "gut feel" and experience-based pricing, this project sought to bring financial rigor and data science to the Singapore HDB resale market. By synthesizing 10 years of historical data with real-time geospatial information, I developed a machine learning solution to quantify the "unseen" drivers of property value.</p>
+                        
+                        <h5 class="mt-4 border-bottom border-secondary pb-2 d-inline-block">Key Features & Technical Execution</h5>
+                        <ul class="list-unstyled custom-list mt-3">
+                            <li><strong>Advanced Data Engineering & Geocoding:</strong> Built a custom Python pipeline integrated with the OneMap API to transform raw address data into precise coordinates. This allowed for the calculation of walking distances to 180+ MRT stations and 190+ Primary Schools, turning simple location data into actionable spatial features.</li>
+                            <li><strong>Inflation-Adjusted Modeling (Financial Normalization):</strong> Applying a finance-first mindset, I integrated the Consumer Price Index (CPI) to normalize historical prices. This ensured the analysis reflected "real" value growth, removing inflationary noise to provide a more accurate foundation for long-term forecasting.</li>
+                            <li><strong>Strategic Segmentation: The "Proximity Premium":</strong> I moved beyond simple proximity by categorizing amenities into tiers. I analyzed specific price impacts of Top-Tier Primary Schools vs. General Schools, MRT Interchanges vs. Standard MRT Stations, and the non-linear decay of value as distance increases.</li>
+                            <li><strong>Predictive Machine Learning (Random Forest):</strong> Developed and optimized a Random Forest Regression model to capture complex, non-linear relationships. This effectively quantifies the "premium" paid for convenience and school branding.</li>
+                        </ul>
+                        
+                        <h5 class="text-info mt-3">The "Finance-to-Data" Bridge</h5>
+                        <p class="small text-light">Demonstrates ability to handle Large-Scale Data Consolidation and Predictive Modeling transferable to: Revenue Forecasting, OPEX Variance Analysis, and Strategic Asset Valuation.</p>
+                        <a href="https://github.com/shiyunng/hdbresaleprice" target="_blank" class="btn btn-outline-light btn-sm mt-2"><i class="fab fa-github"></i> View Repository</a>
+                    </div>
+                    
+                    <hr class="border-secondary my-5">
+
+                    <!-- Project 2 -->
+                    <div class="project-card mb-5">
+                        <h3 class="text-info">Predictive Analytics & Market Valuation</h3>
+                        <p class="lead text-white-50">Agile Sprint: Rapid Deployment of a Data-Driven Valuation Suite</p>
+                        <p><strong>Project Overview:</strong> In this high-velocity Agile Sprint, I served as a Data Analyst tasked with bridging the gap between complex data science and end-user accessibility. The goal was to deliver a dynamic, predictive tool that allows real estate stakeholders to visualize market trends and estimate valuations in real-time.</p>
+                        
+                        <h5 class="mt-4 border-bottom border-secondary pb-2 d-inline-block">Key Features & Technical Execution</h5>
+                        <ul class="list-unstyled custom-list mt-3">
+                            <li><strong>Agile Project Delivery:</strong> Managed a Product Backlog to ensure high-value features were prioritized. Participated in daily stand-ups and iteratively refined the tool based on feedback.</li>
+                            <li><strong>Interactive BI Dashboarding (Power BI):</strong> Engineered a Power BI suite featuring interactive geospatial maps for real-time visualization and market activity tracking (volume trends).</li>
+                            <li><strong>Predictive Financial Modeling:</strong> Applied financial rigor using Linear Regression & Regularization (Lasso/Ridge) to reduce valuation variance and provide a stable pricing tool.</li>
+                        </ul>
+
+                        <h5 class="text-info mt-3">The "Finance-to-Data" Bridge</h5>
+                        <p class="small text-light">Proficiency in Finance Transformation and Product Ownership: Stakeholder Management, Agile Mindset, and Decision Support (reducing human bias in pricing).</p>
+                    </div>
+
+                    <hr class="border-secondary my-5">
+
+                    <!-- Project 3 -->
+                    <div class="project-card mb-5">
+                        <h3 class="text-info">U.S. Presidential Election Data Storytelling</h3>
+                        <p class="lead text-white-50">Strategic Narrative & Trend Analysis of 7 Election Cycles</p>
+                        <p><strong>Project Overview:</strong> A deep dive into nearly three decades of U.S. Presidential Election data. By applying Financial Variance Analysis techniques to political data, I transformed raw voting records into a strategic Tableau narrative identifying the shifting "market share" of political parties.</p>
+                        
+                        <h5 class="mt-4 border-bottom border-secondary pb-2 d-inline-block">Key Features & Technical Execution</h5>
+                        <ul class="list-unstyled custom-list mt-3">
+                            <li><strong>Advanced Visualization & Data Storytelling:</strong> Cleaned and joined millions of rows of data into an interactive Tableau narrative allowing users to toggle between Popular Vote and Electoral College impacts.</li>
+                            <li><strong>Trend & Variance Analysis (The Finance Lens):</strong> Treated "Votes" like "Revenue" to identify Swing vs. Loyalty indicators, pinpoint high-variance "Pivot" states (Gap Analysis), and visualize YoY growth trends.</li>
+                        </ul>
+
+                        <h5 class="text-info mt-3">The "Finance-to-Data" Bridge</h5>
+                        <p class="small text-light">Highlights Strategic Resource Allocation analysis: Market Segmentation and Data-Driven Strategy (building dashboards that show "where to act next").</p>
+                        <a href="https://public.tableau.com/views/USPresidentialElection_17731275086810/21stcenturyUSElections?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" class="btn btn-outline-light btn-sm mt-2"><i class="fas fa-chart-pie"></i> View Tableau Dashboard</a>
+                    </div>
+
+                    <hr class="border-secondary my-5">
+
+                    <!-- Project 4 -->
+                    <div class="project-card mb-2">
+                        <h3 class="text-info">UK Gender Pay Gap Analysis & Transformation</h3>
+                        <p class="lead text-white-50">Regulatory Data Integrity & Strategic Equity Insights</p>
+                        <p><strong>Project Overview:</strong> A deep-dive analysis into the UK’s Gender Pay Gap reporting data. By applying rigorous data-cleaning methodologies, I transformed a noisy public dataset of 10,000+ companies into a structured resource for identifying national pay equity trends.</p>
+                        
+                        <h5 class="mt-4 border-bottom border-secondary pb-2 d-inline-block">Key Features & Technical Execution</h5>
+                        <ul class="list-unstyled custom-list mt-3">
+                            <li><strong>Strategic Data Cleaning (SQL & Data Governance):</strong> Performed anomaly detection, systematically managed 3,700 missing records, and applied integrity filtering constraints.</li>
+                            <li><strong>Advanced Insights (PostgreSQL):</strong> Calculated national benchmarks, investigated correlations between employer size and pay equity, and developed complex queries for granular segmentation.</li>
+                            <li><strong>Stakeholder Communication:</strong> Translated complex SQL outputs into polished Excel/PowerPoint narratives, focusing on "The So-What" for non-technical stakeholders.</li>
+                        </ul>
+
+                        <h5 class="text-info mt-3">The "Finance-to-Data" Bridge</h5>
+                        <p class="small text-light">Expertise in Audit Support and Data Quality: Regulatory Compliance validation and Large-Scale Reconciliation (consolidating multi-entity data).</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Let's Connect -->
+    <div class="modal fade" id="connectModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content custom-modal">
+                <button type="button" class="btn-close btn-close-white custom-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="modal-body p-5 text-center">
+                    <h2 class="modal-title mb-4 border-bottom pb-3">LET'S CONNECT</h2>
+                    <p class="mb-5">I’m looking to leverage my blend of finance and data science to drive digital transformation.</p>
+                    
+                    <div class="d-flex flex-column gap-3 align-items-center">
+                        <a href="mailto:ngshiyun90@gmail.com" class="btn btn-outline-light w-75 p-3 text-start"><i class="fas fa-envelope fa-fw me-3"></i> ngshiyun90@gmail.com</a>
+                        <a href="https://www.linkedin.com/in/shiyunng/" target="_blank" class="btn btn-outline-light w-75 p-3 text-start"><i class="fab fa-linkedin fa-fw me-3"></i> LinkedIn Profile</a>
+                        <a href="https://github.com/shiyunng" target="_blank" class="btn btn-outline-light w-75 p-3 text-start"><i class="fab fa-github fa-fw me-3"></i> GitHub Repository</a>
+                        <a href="https://public.tableau.com/app/profile/shiyun.ng" target="_blank" class="btn btn-outline-light w-75 p-3 text-start"><i class="fas fa-chart-pie fa-fw me-3"></i> Tableau Public</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap v5.3 JS bundle (Includes Popper for Modals) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

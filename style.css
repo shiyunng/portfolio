@@ -1,427 +1,261 @@
-/* ===================== RESET & BASE ===================== */
-* {
+/* ==========================================================================
+   Base Styles and Background
+   ========================================================================== */
+body, html {
+    height: 100%;
     margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    font-family: 'Source Sans Pro', sans-serif;
+    background: url('sg_wallpaper.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #ffffff;
+    overflow-x: hidden;
 }
 
-body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: #f8fafc;
-    color: #334155;
-    line-height: 1.6;
+/* Dark overlay over the background image */
+#bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 20, 25, 0.65); /* Matches the dark translucent feel */
+    z-index: -1;
 }
 
-/* ===================== LAYOUT ===================== */
-.app-container {
-    display: flex;
-    min-height: 100vh;
-}
-
-/* ===================== SIDEBAR ===================== */
-.sidebar {
-    width: 320px;
-    background-color: #0f172a;
-    color: #f8fafc;
-    padding: 3rem 2rem;
+/* ==========================================================================
+   Header Layout (Center Elements)
+   ========================================================================== */
+#header {
     display: flex;
     flex-direction: column;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    overflow-y: auto;
-    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    align-items: center;
+    justify-content: center;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
 }
 
-.profile {
-    margin-bottom: 3rem;
+/* The Diamond Logo */
+.logo {
+    width: 5.5rem;
+    height: 5.5rem;
+    border: 1px solid #ffffff;
+    border-radius: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    position: relative;
+    z-index: 1;
 }
 
-.name {
-    font-size: 2.2rem;
-    font-weight: 700;
+/* Center connecting vertical line */
+.logo::after {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 5.5rem;
+    left: calc(50% - 0.5px);
+    width: 1px;
+    height: 3rem; /* distance to the top horizontal line */
+    background: #ffffff;
+}
+
+/* Main content box container */
+.content {
+    border-top: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    max-width: 100%;
+    margin-top: 3rem;
+    position: relative;
+}
+
+.inner {
+    padding: 2.5rem 3rem;
+    background: rgba(255, 255, 255, 0.05); /* very slight highlight */
+    backdrop-filter: blur(2px);
+}
+
+h1 {
+    font-weight: 600;
+    letter-spacing: 0.5rem;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    font-size: 2.5rem;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
     margin-bottom: 0.5rem;
-    color: #38bdf8; /* Tech Blue */
-    letter-spacing: -0.5px;
-}
-
-.title {
-    font-size: 1.05rem;
-    margin-bottom: 1.5rem;
-    color: #cbd5e1;
-    font-weight: 500;
-    line-height: 1.4;
 }
 
 .tagline {
-    font-size: 0.9rem;
-    color: #94a3b8;
-    line-height: 1.6;
-    border-top: 1px solid #1e293b;
-    padding-top: 1.5rem;
-}
-
-.nav-widgets {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-}
-
-.nav-btn {
-    background: transparent;
-    border: none;
-    text-align: left;
-    color: #94a3b8;
-    padding: 1rem 1.2rem;
-    font-size: 1.05rem;
-    font-family: 'Inter', sans-serif;
-    font-weight: 500;
-    cursor: pointer;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.nav-btn i {
-    width: 20px;
-    text-align: center;
+    font-weight: 300;
     font-size: 1.1rem;
+    margin-bottom: 0;
+    color: rgba(255, 255, 255, 0.8);
 }
 
-.nav-btn:hover {
-    background: #1e293b;
-    color: #e2e8f0;
+/* ==========================================================================
+   Navigation Menu
+   ========================================================================== */
+nav {
+    margin-top: 3rem;
+    position: relative;
 }
 
-.nav-btn.active {
-    background: #1e293b;
-    color: #38bdf8;
-    box-shadow: inset 4px 0 0 #38bdf8;
-}
-
-/* ===================== MAIN CONTENT ===================== */
-.content {
-    flex: 1;
-    padding: 4rem 6rem;
-    background-color: #f8fafc;
-    max-width: 1200px;
-}
-
-.widget {
-    display: none;
-    opacity: 0;
-    transform: translateY(15px);
-    transition: opacity 0.4s ease, transform 0.4s ease;
-}
-
-.widget.active {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.section-title {
-    font-size: 2.5rem;
-    margin-bottom: 2rem;
-    color: #0f172a;
-    border-bottom: 4px solid #38bdf8;
-    padding-bottom: 0.5rem;
-    display: inline-block;
-}
-
-.subsection-title {
-    font-size: 1.5rem;
-    color: #0f172a;
-    margin: 3rem 0 1.5rem 0;
-}
-
-/* ===================== ABOUT SECTION ===================== */
-.intro-text {
-    font-size: 1.15rem;
-    margin-bottom: 1.5rem;
-    color: #475569;
-}
-
-.bring-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.5rem;
-}
-
-.bring-card {
-    background: #ffffff;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
-    border-top: 4px solid #38bdf8;
-    transition: transform 0.3s ease;
-}
-
-.bring-card:hover {
-    transform: translateY(-5px);
-}
-
-.bring-card h4 {
-    color: #0f172a;
-    margin-bottom: 1rem;
-    font-size: 1.1rem;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.bring-card h4 i {
-    color: #0284c7;
-}
-
-.bring-card p {
-    font-size: 0.95rem;
-    color: #475569;
-}
-
-/* Skills */
-.skills-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-}
-
-.skills-category h4 {
-    margin-bottom: 1rem;
-    color: #334155;
-    font-size: 1.1rem;
-}
-
-.skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-}
-
-.skill-tag {
-    background: #e0f2fe;
-    color: #0369a1;
-    padding: 0.5rem 1.2rem;
-    border-radius: 30px;
-    font-size: 0.9rem;
-    font-weight: 600;
-}
-
-/* ===================== PROJECTS SECTION ===================== */
-.project-card {
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 2.5rem;
-    margin-bottom: 3rem;
-    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -2px rgba(0,0,0,0.025);
-    border: 1px solid #f1f5f9;
-}
-
-.project-title {
-    font-size: 1.8rem;
-    color: #0f172a;
-    margin-bottom: 0.5rem;
-    line-height: 1.3;
-}
-
-.project-subtitle {
-    font-size: 1.1rem;
-    color: #0284c7;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-}
-
-.project-overview {
-    font-size: 1.05rem;
-    color: #475569;
-    margin-bottom: 2rem;
-    background: #f8fafc;
-    padding: 1.5rem;
-    border-radius: 8px;
-    border-left: 4px solid #cbd5e1;
-}
-
-.key-features h4 {
-    font-size: 1.25rem;
-    color: #0f172a;
-    margin-bottom: 1.5rem;
-    border-bottom: 2px solid #e2e8f0;
-    padding-bottom: 0.8rem;
-}
-
-.feature-item {
-    margin-bottom: 1.5rem;
-}
-
-.feature-item strong {
-    color: #1e293b;
+/* The vertical line connecting the content box to the nav menu */
+nav::before {
+    content: '';
     display: block;
-    margin-bottom: 0.5rem;
-    font-size: 1.05rem;
+    position: absolute;
+    bottom: 100%; /* starts above the nav */
+    left: calc(50% - 0.5px);
+    width: 1px;
+    height: 3rem;
+    background: #ffffff;
 }
 
-.feature-item p {
-    color: #475569;
-    margin-bottom: 0.5rem;
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    border: 1px solid #ffffff;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(2px);
 }
 
-.feature-item ul {
-    margin-left: 1.5rem;
-    color: #475569;
+nav ul li {
+    border-right: 1px solid #ffffff;
 }
 
-.feature-item li {
-    margin-bottom: 0.4rem;
+nav ul li:last-child {
+    border-right: none;
 }
 
-.finance-bridge {
-    background: #f0f9ff;
-    border-left: 4px solid #0284c7;
-    padding: 1.8rem;
-    border-radius: 0 12px 12px 0;
-    margin-top: 2rem;
-    margin-bottom: 1.5rem;
+nav ul li a {
+    display: block;
+    padding: 1rem 1.5rem;
+    color: #ffffff;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
 }
 
-.finance-bridge h4 {
-    color: #0369a1;
-    margin-bottom: 1rem;
-    font-size: 1.15rem;
+nav ul li a:hover {
+    background-color: #ffffff;
+    color: #0f1419;
 }
 
-.finance-bridge p {
-    color: #0c4a6e;
-    font-weight: 500;
-    margin-bottom: 1rem;
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+#footer {
+    margin-top: 4rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.8rem;
+    letter-spacing: 0.1rem;
 }
 
-.finance-bridge ul {
-    margin-left: 1.5rem;
-    color: #0c4a6e;
-}
-
-.finance-bridge li {
-    margin-bottom: 0.5rem;
-}
-
-.project-links {
-    margin-top: 2rem;
-}
-
-.btn-link {
+.social-icons a {
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin: 0 0.5rem;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    background: #0f172a;
-    color: #ffffff;
-    padding: 0.8rem 1.5rem;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: background 0.3s ease, transform 0.2s ease;
+    justify-content: center;
+    transition: all 0.3s;
 }
 
-.btn-link:hover {
-    background: #38bdf8;
-    transform: translateY(-2px);
-}
-
-/* ===================== CONNECT SECTION ===================== */
-.connect-container {
-    max-width: 700px;
-    padding-top: 2rem;
-}
-
-.connect-container p {
-    font-size: 1.2rem;
-    margin-bottom: 3rem;
-    color: #475569;
-}
-
-.social-links {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
-}
-
-@media (min-width: 600px) {
-    .social-links {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-.social-link {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
+.social-icons a:hover {
     background: #ffffff;
-    padding: 1.5rem 2rem;
-    border-radius: 12px;
-    text-decoration: none;
-    color: #0f172a;
-    font-size: 1.1rem;
+    color: #0f1419;
+}
+
+/* ==========================================================================
+   Modals (Pop-ups styling to match the theme)
+   ========================================================================== */
+.custom-modal {
+    background-color: rgba(25, 30, 36, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 4px;
+    color: #ffffff;
+}
+
+.custom-modal .modal-title {
+    letter-spacing: 0.3rem;
     font-weight: 600;
-    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
-    border: 1px solid #e2e8f0;
-    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 1.5rem;
 }
 
-.social-link:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
-    border-color: #38bdf8;
-    color: #0284c7;
+.custom-modal h3 {
+    letter-spacing: 0.1rem;
+    font-weight: 400;
+    font-size: 1.2rem;
+    text-transform: uppercase;
 }
 
-.social-link i {
-    font-size: 1.8rem;
-    color: #0284c7;
+.custom-modal p {
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.85);
 }
 
-/* ===================== RESPONSIVE DESIGN ===================== */
-@media (max-width: 900px) {
-    .app-container {
+.custom-close {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    z-index: 10;
+    opacity: 0.8;
+}
+
+.custom-close:hover {
+    opacity: 1;
+}
+
+.custom-list li {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* Specific text color accents */
+.text-info {
+    color: #61b3ff !important; /* Soft blue to match tech/finance theme */
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+    h1 { font-size: 1.8rem; letter-spacing: 0.2rem; }
+    .inner { padding: 1.5rem; }
+    
+    nav ul {
         flex-direction: column;
     }
-
-    .sidebar {
-        width: 100%;
-        height: auto;
-        position: relative;
-        padding: 2.5rem 2rem;
-    }
-
-    .profile {
-        margin-bottom: 2rem;
-    }
-
-    .nav-widgets {
-        flex-direction: row;
-        overflow-x: auto;
-        padding-bottom: 0.5rem;
-    }
-
-    .nav-btn {
-        white-space: nowrap;
-        padding: 0.8rem 1rem;
-    }
-
-    .content {
-        padding: 2.5rem 2rem;
-    }
-}
-
-@media (max-width: 600px) {
-    .content {
-        padding: 2rem 1.5rem;
+    
+    nav ul li {
+        border-right: none;
+        border-bottom: 1px solid #ffffff;
     }
     
-    .project-card {
-        padding: 1.5rem;
-    }
-    
-    .section-title {
-        font-size: 2rem;
+    nav ul li:last-child {
+        border-bottom: none;
     }
 }
